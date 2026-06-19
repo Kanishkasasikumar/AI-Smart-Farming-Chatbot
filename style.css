@@ -1,0 +1,341 @@
+:root {
+    --primary-color: #2e7d32; /* Deep Green */
+    --primary-light: #4caf50;
+    --primary-dark: #1b5e20;
+    --accent-color: #fbc02d; /* Earthy Yellow */
+    --bg-color: #f1f8e9; /* Light Greenish Gray */
+    --chat-bg: #ffffff;
+    --text-main: #333333;
+    --text-muted: #666666;
+    --user-msg-bg: #e8f5e9;
+    --bot-msg-bg: #f5f5f5;
+    --border-color: #e0e0e0;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body, html {
+    height: 100%;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Container */
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    max-height: 90vh;
+    background-color: var(--chat-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Header */
+.app-header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 24px;
+    color: var(--accent-color);
+}
+
+.titles h1 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Header Controls (Language & Clear) */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.language-toggle {
+    display: flex;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.language-toggle input[type="radio"] {
+    display: none;
+}
+
+.language-toggle label {
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: white;
+}
+
+.language-toggle input[type="radio"]:checked + label {
+    background: white;
+    color: var(--primary-dark);
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    opacity: 0.8;
+}
+
+.clear-btn:hover {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+/* Chat Area */
+.chat-area {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+.chat-area::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-area::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+/* Messages */
+.message {
+    display: flex;
+    max-width: 85%;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.user-message {
+    align-self: flex-end;
+}
+
+.bot-message {
+    align-self: flex-start;
+}
+
+.message-content {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.user-message .message-content {
+    background-color: var(--user-msg-bg);
+    color: var(--text-main);
+    border-bottom-right-radius: 4px;
+    box-shadow: var(--shadow);
+}
+
+.bot-message .message-content {
+    background-color: var(--bot-msg-bg);
+    color: var(--text-main);
+    border-bottom-left-radius: 4px;
+    box-shadow: var(--shadow);
+}
+
+/* Markdown-like formatting inside bot message */
+.bot-message .message-content p {
+    margin-bottom: 8px;
+}
+.bot-message .message-content p:last-child {
+    margin-bottom: 0;
+}
+.bot-message .message-content ul, .bot-message .message-content ol {
+    margin-left: 20px;
+    margin-bottom: 8px;
+}
+.bot-message .message-content strong {
+    color: var(--primary-dark);
+}
+
+.timestamp {
+    display: block;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    text-align: right;
+}
+
+/* Typing Indicator */
+.typing-indicator-container {
+    padding: 0 20px 10px 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.typing-box {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 15px 16px !important;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-light);
+    border-radius: 50%;
+    animation: typing 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* Input Area */
+.input-area {
+    padding: 15px 20px;
+    background: white;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-wrapper {
+    flex: 1;
+    background: #f9f9f9;
+    border-radius: 25px;
+    border: 1px solid var(--border-color);
+    padding: 0 15px;
+    transition: border-color 0.3s;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--primary-color);
+    background: white;
+}
+
+#user-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 12px 0;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+}
+
+/* Buttons */
+.mic-btn, .send-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.send-btn {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 16px;
+}
+
+.send-btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.mic-btn {
+    background-color: #f0f0f0;
+    color: var(--text-main);
+    font-size: 18px;
+}
+
+.mic-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.mic-btn.active {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+
+/* Recording Pulse Animation */
+.recording-pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #d32f2f;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .app-container {
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+}

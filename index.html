@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Farming Assistant</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-leaf logo-icon"></i>
+                <div class="titles">
+                    <h1>AgriSmart Bot</h1>
+                    <span class="subtitle">Your AI Farming Expert</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <div class="language-toggle">
+                    <input type="radio" id="lang-en" name="language" value="en" checked>
+                    <label for="lang-en">EN</label>
+                    <input type="radio" id="lang-ta" name="language" value="ta">
+                    <label for="lang-ta">தமிழ்</label>
+                </div>
+                <button id="clear-btn" class="clear-btn" title="Clear Chat">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <main class="chat-area" id="chat-box">
+            <!-- Initial Greeting -->
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p id="greeting-text">Hello! I am your Smart Farming Assistant. Ask me anything about soil, crops, fertilizers, pest control, or organic farming!</p>
+                    <span class="timestamp">Now</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator-container hidden" id="typing-indicator">
+            <div class="message bot-message">
+                <div class="message-content typing-box">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <footer class="input-area">
+            <button id="mic-btn" class="mic-btn" title="Click to speak">
+                <i class="fa-solid fa-microphone"></i>
+                <span class="recording-pulse hidden"></span>
+            </button>
+            <div class="input-wrapper">
+                <input type="text" id="user-input" placeholder="Ask about crops, soil, pests..." autocomplete="off">
+            </div>
+            <button id="send-btn" class="send-btn" title="Send Message">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
